@@ -33,6 +33,16 @@
         .step-transition {
             transition: all 0.3s ease-in-out;
         }
+        .btn-sim-ativo {
+            background-color: #059669 !important;
+            color: white !important;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .btn-nao-ativo {
+            background-color: #dc2626 !important;
+            color: white !important;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
@@ -61,7 +71,7 @@
 
     <main class="max-w-7xl mx-auto px-4 py-6 flex-1 w-full grid grid-cols-1 lg:grid-cols-12 gap-6">
         
-        <!-- COLUNA ESQUERDA: Documentos Obrigatórios Gerais (Sempre Visíveis para Consulta) -->
+        <!-- COLUNA ESQUERDA: Documentos Obrigatórios Gerais -->
         <section class="lg:col-span-4 bg-white p-5 rounded-2xl shadow-sm border border-slate-200 h-fit space-y-5">
             <div class="flex items-center gap-2 pb-3 border-b border-slate-100">
                 <i data-lucide="shield-alert" class="w-5 h-5 text-amber-600"></i>
@@ -70,85 +80,119 @@
             </div>
 
             <!-- Lista Geral de Obrigatoriedades -->
-            <div class="space-y-3" id="checklist-obrigatorio">
-                <!-- Checklist Itens com checkbox estilizados -->
-                <label class="flex items-start gap-3 p-2 rounded-lg hover:bg-slate-50 cursor-pointer transition-colors border border-transparent hover:border-slate-100">
-                    <input type="checkbox" class="mt-1 rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4" onchange="atualizarProgressoGeral()">
+            <div class="space-y-2.5" id="checklist-obrigatorio">
+                <div class="flex items-center justify-between gap-2 p-2 rounded-lg hover:bg-slate-50 transition-colors border border-slate-100">
                     <span class="text-xs text-slate-600"><strong class="text-slate-800">1. RG Aberto:</strong> Frente/verso legível.</span>
-                </label>
-                <label class="flex items-start gap-3 p-2 rounded-lg hover:bg-slate-50 cursor-pointer transition-colors border border-transparent hover:border-slate-100">
-                    <input type="checkbox" class="mt-1 rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4" onchange="atualizarProgressoGeral()">
-                    <span class="text-xs text-slate-600"><strong class="text-slate-800">2. Contrato Assinado por IP:</strong> Conferir integridade.</span>
-                </label>
-                <label class="flex items-start gap-3 p-2 rounded-lg hover:bg-slate-50 cursor-pointer transition-colors border border-transparent hover:border-slate-100">
-                    <input type="checkbox" class="mt-1 rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4" onchange="atualizarProgressoGeral()">
+                    <div class="flex gap-1 shrink-0">
+                        <button type="button" onclick="setarStatus('geral-1', 'sim')" id="btn-geral-1-sim" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                        <button type="button" onclick="setarStatus('geral-1', 'nao')" id="btn-geral-1-nao" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 p-2 rounded-lg hover:bg-slate-50 transition-colors border border-slate-100">
+                    <span class="text-xs text-slate-600"><strong class="text-slate-800">2. Contrato por IP:</strong> Assinado / conferir integridade.</span>
+                    <div class="flex gap-1 shrink-0">
+                        <button type="button" onclick="setarStatus('geral-2', 'sim')" id="btn-geral-2-sim" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                        <button type="button" onclick="setarStatus('geral-2', 'nao')" id="btn-geral-2-nao" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 p-2 rounded-lg hover:bg-slate-50 transition-colors border border-slate-100">
                     <span class="text-xs text-slate-600"><strong class="text-slate-800">3. Ciente do GOV:</strong> Validação na plataforma.</span>
-                </label>
-                <label class="flex items-start gap-3 p-2 rounded-lg hover:bg-slate-50 cursor-pointer transition-colors border border-transparent hover:border-slate-100">
-                    <input type="checkbox" class="mt-1 rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4" onchange="atualizarProgressoGeral()">
-                    <span class="text-xs text-slate-600"><strong class="text-slate-800">4. CNIS Atualizado:</strong> Baixar extrato recente.</span>
-                </label>
-                <div class="p-2 bg-slate-50 rounded-lg border border-slate-100 space-y-1">
-                    <label class="flex items-start gap-3 cursor-pointer">
-                        <input type="checkbox" class="mt-1 rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4" onchange="atualizarProgressoGeral()">
-                        <span class="text-xs text-slate-600"><strong class="text-slate-800">5. Comprovante de Endereço:</strong> Corresponde ao endereço cadastrado?</span>
-                    </label>
+                    <div class="flex gap-1 shrink-0">
+                        <button type="button" onclick="setarStatus('geral-3', 'sim')" id="btn-geral-3-sim" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                        <button type="button" onclick="setarStatus('geral-3', 'nao')" id="btn-geral-3-nao" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
+                    </div>
                 </div>
-                <label class="flex items-start gap-3 p-2 rounded-lg hover:bg-slate-50 cursor-pointer transition-colors border border-transparent hover:border-slate-100">
-                    <input type="checkbox" class="mt-1 rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4" onchange="atualizarProgressoGeral()">
-                    <span class="text-xs text-slate-600"><strong class="text-slate-800">6. Ligação de Finalização:</strong> Registro com horário.</span>
-                </label>
-                <label class="flex items-start gap-3 p-2 rounded-lg hover:bg-slate-50 cursor-pointer transition-colors border border-transparent hover:border-slate-100">
-                    <input type="checkbox" class="mt-1 rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4" onchange="atualizarProgressoGeral()">
-                    <span class="text-xs text-slate-600"><strong class="text-slate-800">7. PRINT da Rede Social:</strong> Anexo confere com link.</span>
-                </label>
-                <label class="flex items-start gap-3 p-2 rounded-lg hover:bg-slate-50 cursor-pointer transition-colors border border-transparent hover:border-slate-100">
-                    <input type="checkbox" class="mt-1 rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4" onchange="atualizarProgressoGeral()">
-                    <span class="text-xs text-slate-600"><strong class="text-slate-800">8. PRINT do APP enviado:</strong> Em anexo nos arquivos.</span>
-                </label>
-                <label class="flex items-start gap-3 p-2 rounded-lg hover:bg-slate-50 cursor-pointer transition-colors border border-transparent hover:border-slate-100">
-                    <input type="checkbox" class="mt-1 rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4" onchange="atualizarProgressoGeral()">
-                    <span class="text-xs text-slate-600"><strong class="text-slate-800">9. E-mail cadastrado:</strong> Confere com nome da cliente/recados.</span>
-                </label>
-                <div class="p-2 bg-slate-50 rounded-lg border border-slate-100 space-y-1.5">
-                    <label class="flex items-start gap-3 cursor-pointer">
-                        <input type="checkbox" id="check-contatos" class="mt-1 rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4" onchange="atualizarProgressoGeral()">
-                        <span class="text-xs text-slate-600"><strong class="text-slate-800">10. Dois números p/ Recado:</strong> Nome + parentesco (não filhos &lt; 18). Se s/ rede social, exige 3º contato.</span>
-                    </label>
+                <div class="flex items-center justify-between gap-2 p-2 rounded-lg hover:bg-slate-50 transition-colors border border-slate-100">
+                    <span class="text-xs text-slate-600"><strong class="text-slate-800">4. CNIS Atualizado:</strong> Conferir nome c/ RG (se divergir, certidão).</span>
+                    <div class="flex gap-1 shrink-0">
+                        <button type="button" onclick="setarStatus('geral-4', 'sim')" id="btn-geral-4-sim" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                        <button type="button" onclick="setarStatus('geral-4', 'nao')" id="btn-geral-4-nao" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
+                    </div>
                 </div>
-                <label class="flex items-start gap-3 p-2 rounded-lg hover:bg-slate-50 cursor-pointer transition-colors border border-transparent hover:border-slate-100">
-                    <input type="checkbox" class="mt-1 rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4" onchange="atualizarProgressoGeral()">
-                    <span class="text-xs text-slate-600"><strong class="text-slate-800">11. Direito da Cliente:</strong> Informações preenchidas.</span>
-                </label>
-                <label class="flex items-start gap-3 p-2 rounded-lg hover:bg-slate-50 cursor-pointer transition-colors border border-transparent hover:border-slate-100">
-                    <input type="checkbox" class="mt-1 rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4" onchange="atualizarProgressoGeral()">
-                    <span class="text-xs text-slate-600"><strong class="text-slate-800">12. Perfil & Atendimento:</strong> Dados preenchidos.</span>
-                </label>
-                <label class="flex items-start gap-3 p-2 rounded-lg hover:bg-slate-50 cursor-pointer transition-colors border border-transparent hover:border-slate-100">
-                    <input type="checkbox" class="mt-1 rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4" onchange="atualizarProgressoGeral()">
-                    <span class="text-xs text-slate-600"><strong class="text-slate-800">13. Conferir Contabilização:</strong> Realizada antes do envio.</span>
-                </label>
-                <label class="flex items-start gap-3 p-2 rounded-lg hover:bg-slate-50 cursor-pointer transition-colors border border-transparent hover:border-slate-100">
-                    <input type="checkbox" class="mt-1 rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4" onchange="atualizarProgressoGeral()">
-                    <span class="text-xs text-slate-600"><strong class="text-slate-800">14. Atualizar Meu INSS/GOV:</strong> Realizado antes do envio.</span>
-                </label>
-                <label class="flex items-start gap-3 p-2 rounded-lg hover:bg-slate-50 cursor-pointer transition-colors border border-transparent hover:border-slate-100">
-                    <input type="checkbox" class="mt-1 rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4" onchange="atualizarProgressoGeral()">
-                    <span class="text-xs text-slate-600"><strong class="text-slate-800">15. Confirmar ultima data de contato:</strong> Data do último contato.</span>
-                </label>                
-                <div class="p-2 bg-slate-50 rounded-lg border border-slate-100 space-y-1">
-                    <label class="flex items-start gap-3 cursor-pointer">
-                        <input type="checkbox" class="mt-1 rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4" onchange="atualizarProgressoGeral()">
-                        <span class="text-xs text-slate-600"><strong class="text-slate-800">16. Confirmar Dados Divergentes:</strong> Anexar certidão de nascimento ou casamento para atualização cadastral caso haja dados divergentes.</span>
-                    </label>
+                <div class="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
+                    <span class="text-xs text-slate-600"><strong class="text-slate-800">5. Comp. Endereço:</strong> Ou print cliente; confere c/ plataforma?</span>
+                    <div class="flex gap-1 shrink-0">
+                        <button type="button" onclick="setarStatus('geral-5', 'sim')" id="btn-geral-5-sim" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                        <button type="button" onclick="setarStatus('geral-5', 'nao')" id="btn-geral-5-nao" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 p-2 rounded-lg hover:bg-slate-50 transition-colors border border-slate-100">
+                    <span class="text-xs text-slate-600"><strong class="text-slate-800">6. Ligação Finalização:</strong> Registro com horário.</span>
+                    <div class="flex gap-1 shrink-0">
+                        <button type="button" onclick="setarStatus('geral-6', 'sim')" id="btn-geral-6-sim" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                        <button type="button" onclick="setarStatus('geral-6', 'nao')" id="btn-geral-6-nao" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 p-2 rounded-lg hover:bg-slate-50 transition-colors border border-slate-100">
+                    <span class="text-xs text-slate-600"><strong class="text-slate-800">7. PRINT e Link Rede Social:</strong> Anexo confere.</span>
+                    <div class="flex gap-1 shrink-0">
+                        <button type="button" onclick="setarStatus('geral-7', 'sim')" id="btn-geral-7-sim" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                        <button type="button" onclick="setarStatus('geral-7', 'nao')" id="btn-geral-7-nao" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 p-2 rounded-lg hover:bg-slate-50 transition-colors border border-slate-100">
+                    <span class="text-xs text-slate-600"><strong class="text-slate-800">8. PRINT APP enviado:</strong> Em anexo.</span>
+                    <div class="flex gap-1 shrink-0">
+                        <button type="button" onclick="setarStatus('geral-8', 'sim')" id="btn-geral-8-sim" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                        <button type="button" onclick="setarStatus('geral-8', 'nao')" id="btn-geral-8-nao" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 p-2 rounded-lg hover:bg-slate-50 transition-colors border border-slate-100">
+                    <span class="text-xs text-slate-600"><strong class="text-slate-800">9. PRINT Contrato/Procuração:</strong> Enviados em anexo.</span>
+                    <div class="flex gap-1 shrink-0">
+                        <button type="button" onclick="setarStatus('geral-9', 'sim')" id="btn-geral-9-sim" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                        <button type="button" onclick="setarStatus('geral-9', 'nao')" id="btn-geral-9-nao" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 p-2 rounded-lg hover:bg-slate-50 transition-colors border border-slate-100">
+                    <span class="text-xs text-slate-600"><strong class="text-slate-800">10. E-mail cadastrado:</strong> Válido e ativo.</span>
+                    <div class="flex gap-1 shrink-0">
+                        <button type="button" onclick="setarStatus('geral-10', 'sim')" id="btn-geral-10-sim" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                        <button type="button" onclick="setarStatus('geral-10', 'nao')" id="btn-geral-10-nao" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
+                    <span class="text-xs text-slate-600"><strong class="text-slate-800">11. 2 Fones Recado:</strong> Nome + parentesco (+1 s/ rede; proib. menores 18).</span>
+                    <div class="flex gap-1 shrink-0">
+                        <button type="button" onclick="setarStatus('geral-11', 'sim')" id="btn-geral-11-sim" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                        <button type="button" onclick="setarStatus('geral-11', 'nao')" id="btn-geral-11-nao" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 p-2 rounded-lg hover:bg-slate-50 transition-colors border border-slate-100">
+                    <span class="text-xs text-slate-600"><strong class="text-slate-800">12. Obs. Direito, Atend. & Perfil:</strong> Preenchido.</span>
+                    <div class="flex gap-1 shrink-0">
+                        <button type="button" onclick="setarStatus('geral-12', 'sim')" id="btn-geral-12-sim" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                        <button type="button" onclick="setarStatus('geral-12', 'nao')" id="btn-geral-12-nao" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 p-2 rounded-lg hover:bg-slate-50 transition-colors border border-slate-100">
+                    <span class="text-xs text-slate-600"><strong class="text-slate-800">13. Conferir Contabilização:</strong> Do cadastro feito.</span>
+                    <div class="flex gap-1 shrink-0">
+                        <button type="button" onclick="setarStatus('geral-13', 'sim')" id="btn-geral-13-sim" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                        <button type="button" onclick="setarStatus('geral-13', 'nao')" id="btn-geral-13-nao" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 p-2 rounded-lg hover:bg-slate-50 transition-colors border border-slate-100">
+                    <span class="text-xs text-slate-600"><strong class="text-slate-800">14. Conferir Dados Meu INSS/GOV:</strong> Feito.</span>
+                    <div class="flex gap-1 shrink-0">
+                        <button type="button" onclick="setarStatus('geral-14', 'sim')" id="btn-geral-14-sim" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                        <button type="button" onclick="setarStatus('geral-14', 'nao')" id="btn-geral-14-nao" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
+                    <span class="text-xs text-slate-600"><strong class="text-slate-800">15. Simular Ajuste / Divergência:</strong> Solicitar certidão se sim.</span>
+                    <div class="flex gap-1 shrink-0">
+                        <button type="button" onclick="setarStatus('geral-15', 'sim')" id="btn-geral-15-sim" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                        <button type="button" onclick="setarStatus('geral-15', 'nao')" id="btn-geral-15-nao" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
+                    </div>
                 </div>
             </div>
 
-            <!-- Progresso Geral de Documentação Obrigatória -->
+            <!-- Progresso Geral -->
             <div class="pt-4 border-t border-slate-100">
                 <div class="flex justify-between text-xs font-semibold text-slate-500 mb-1">
                     <span>Progresso Obrigatórios:</span>
-                    <span id="txt-progresso-geral">0/16 (0%)</span>
+                    <span id="txt-progresso-geral">0/15 (0%)</span>
                 </div>
                 <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
                     <div id="bar-progresso-geral" class="bg-emerald-500 h-full w-0 progress-bar"></div>
@@ -161,15 +205,28 @@
                     <i data-lucide="fingerprint" class="w-4 h-4 text-amber-600"></i>
                     Biometria Pendente (Obrigatória)
                 </div>
-                <div class="space-y-1 text-xs">
-                    <label class="flex items-center gap-2 cursor-pointer">
-                        <input type="checkbox" class="rounded text-amber-600 focus:ring-amber-500 w-3.5 h-3.5" onchange="atualizarProgressoGeral()">
-                        <span class="text-slate-700">Ciente da coleta biométrica</span>
-                    </label>
-                    <label class="flex items-center gap-2 cursor-pointer">
-                        <input type="checkbox" class="rounded text-amber-600 focus:ring-amber-500 w-3.5 h-3.5" onchange="atualizarProgressoGeral()">
-                        <span class="text-slate-700">Agendamento coletado/Print enviado</span>
-                    </label>
+                <div class="space-y-2 text-xs">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-slate-700">1. Ciente da necessidade da coleta biométrica</span>
+                        <div class="flex gap-1 shrink-0">
+                            <button type="button" onclick="setarStatus('bio-1', 'sim')" id="btn-bio-1-sim" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                            <button type="button" onclick="setarStatus('bio-1', 'nao')" id="btn-bio-1-nao" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-slate-700">2. Agendar comparecimento (anexar print envio)</span>
+                        <div class="flex gap-1 shrink-0">
+                            <button type="button" onclick="setarStatus('bio-2', 'sim')" id="btn-bio-2-sim" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                            <button type="button" onclick="setarStatus('bio-2', 'nao')" id="btn-bio-2-nao" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-slate-700">3. Sem vagas: print tentativa + data presencial</span>
+                        <div class="flex gap-1 shrink-0">
+                            <button type="button" onclick="setarStatus('bio-3', 'sim')" id="btn-bio-3-sim" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                            <button type="button" onclick="setarStatus('bio-3', 'nao')" id="btn-bio-3-nao" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -182,6 +239,9 @@
                 <div class="flex gap-1" id="abas-container">
                     <button onclick="selecionarAba('salario-maternidade')" id="tab-salario-maternidade" class="px-4 py-2.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 bg-indigo-600 text-white shadow-sm">
                         <i data-lucide="baby" class="w-4 h-4"></i> Salário Maternidade
+                    </button>
+                    <button onclick="selecionarAba('pab')" id="tab-pab" class="px-4 py-2.5 rounded-lg text-xs font-medium transition-all flex items-center gap-2 bg-transparent text-slate-600 hover:bg-slate-50">
+                        <i data-lucide="banknote" class="w-4 h-4"></i> PAB
                     </button>
                     <button onclick="selecionarAba('auxilio-reclusao')" id="tab-auxilio-reclusao" class="px-4 py-2.5 rounded-lg text-xs font-medium transition-all flex items-center gap-2 bg-transparent text-slate-600 hover:bg-slate-50">
                         <i data-lucide="key" class="w-4 h-4"></i> Auxílio Reclusão
@@ -210,7 +270,7 @@
             <!-- PAINEL PRINCIPAL DE CONTEÚDO -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
                 
-                <!-- CONTEÚDO: SALÁRIO MATERNIDADE (COM ETAPAS PROGRESSIVAS) -->
+                <!-- CONTEÚDO: SALÁRIO MATERNIDADE -->
                 <div id="conteudo-salario-maternidade" class="p-6 space-y-6">
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-slate-100 pb-4">
                         <div>
@@ -228,22 +288,18 @@
                         <div class="absolute left-0 right-0 top-1/2 h-0.5 bg-slate-200 -translate-y-1/2 z-0"></div>
                         <div id="progresso-etapa-barra" class="absolute left-0 top-1/2 h-0.5 bg-indigo-600 -translate-y-1/2 z-0" style="width: 0%;"></div>
                         
-                        <!-- Ponto 1: Triagem Cadastral -->
                         <div class="z-10 text-center flex flex-col items-center">
                             <div id="bullet-etapa-1" class="w-8 h-8 rounded-full flex items-center justify-center bg-indigo-600 text-white text-xs font-bold transition-all shadow">1</div>
                             <span class="text-[10px] text-slate-600 font-semibold mt-1">Validação Básica</span>
                         </div>
-                        <!-- Ponto 2: Natureza do Benefício -->
                         <div class="z-10 text-center flex flex-col items-center">
                             <div id="bullet-etapa-2" class="w-8 h-8 rounded-full flex items-center justify-center bg-slate-200 text-slate-500 text-xs font-bold transition-all">2</div>
                             <span class="text-[10px] text-slate-500 font-medium mt-1">Nascido/Previsto</span>
                         </div>
-                        <!-- Ponto 3: Categoria do Direito -->
                         <div class="z-10 text-center flex flex-col items-center">
                             <div id="bullet-etapa-3" class="w-8 h-8 rounded-full flex items-center justify-center bg-slate-200 text-slate-500 text-xs font-bold transition-all">3</div>
                             <span class="text-[10px] text-slate-500 font-medium mt-1">Direito & Regras</span>
                         </div>
-                        <!-- Ponto 4: Exceções e Detalhes -->
                         <div class="z-10 text-center flex flex-col items-center">
                             <div id="bullet-etapa-4" class="w-8 h-8 rounded-full flex items-center justify-center bg-slate-200 text-slate-500 text-xs font-bold transition-all">4</div>
                             <span class="text-[10px] text-slate-500 font-medium mt-1">Casos Específicos</span>
@@ -260,22 +316,34 @@
                             <p class="text-xs text-slate-600">Verifique se as informações inseridas pelo setor comercial estão em total conformidade para que possamos iniciar a validação das regras previdenciárias.</p>
                             
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2">
-                                <label class="flex items-start gap-3 p-3 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-indigo-300">
-                                    <input type="checkbox" id="mat-1-dados" class="mt-1 rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4" onchange="verificarTransicaoEtapa1()">
+                                <div class="flex flex-col justify-between p-3 bg-white rounded-lg border border-slate-200 gap-2">
                                     <span class="text-xs text-slate-700">Dados Pessoais cadastrados batem 100% com os documentos anexados?</span>
-                                </label>
-                                <label class="flex items-start gap-3 p-3 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-indigo-300">
-                                    <input type="checkbox" id="mat-1-recados" class="mt-1 rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4" onchange="verificarTransicaoEtapa1()">
+                                    <div class="flex gap-2 self-end">
+                                        <button type="button" onclick="setarStatus('mat-1-dados', 'sim')" id="btn-mat-1-dados-sim" class="px-2.5 py-1 rounded text-xs font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                                        <button type="button" onclick="setarStatus('mat-1-dados', 'nao')" id="btn-mat-1-dados-nao" class="px-2.5 py-1 rounded text-xs font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col justify-between p-3 bg-white rounded-lg border border-slate-200 gap-2">
                                     <span class="text-xs text-slate-700">Possui 02 números de recado diferentes contendo nome e parentesco de cada um?</span>
-                                </label>
-                                <label class="flex items-start gap-3 p-3 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-indigo-300">
-                                    <input type="checkbox" id="mat-1-contrato" class="mt-1 rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4" onchange="verificarTransicaoEtapa1()">
-                                    <span class="text-xs text-slate-700">Contrato e Procuração foram assinados devidamente conforme o modelo de atendimento (Presencial ou À Distância)?</span>
-                                </label>
-                                <label class="flex items-start gap-3 p-3 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-indigo-300">
-                                    <input type="checkbox" id="mat-1-obs" class="mt-1 rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4" onchange="verificarTransicaoEtapa1()">
+                                    <div class="flex gap-2 self-end">
+                                        <button type="button" onclick="setarStatus('mat-1-recados', 'sim')" id="btn-mat-1-recados-sim" class="px-2.5 py-1 rounded text-xs font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                                        <button type="button" onclick="setarStatus('mat-1-recados', 'nao')" id="btn-mat-1-recados-nao" class="px-2.5 py-1 rounded text-xs font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col justify-between p-3 bg-white rounded-lg border border-slate-200 gap-2">
+                                    <span class="text-xs text-slate-700">Contrato e Procuração assinados conforme o modelo de atendimento?</span>
+                                    <div class="flex gap-2 self-end">
+                                        <button type="button" onclick="setarStatus('mat-1-contrato', 'sim')" id="btn-mat-1-contrato-sim" class="px-2.5 py-1 rounded text-xs font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                                        <button type="button" onclick="setarStatus('mat-1-contrato', 'nao')" id="btn-mat-1-contrato-nao" class="px-2.5 py-1 rounded text-xs font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col justify-between p-3 bg-white rounded-lg border border-slate-200 gap-2">
                                     <span class="text-xs text-slate-700">As observações inseridas pela analista estão completas e seguem o padrão exigido?</span>
-                                </label>
+                                    <div class="flex gap-2 self-end">
+                                        <button type="button" onclick="setarStatus('mat-1-obs', 'sim')" id="btn-mat-1-obs-sim" class="px-2.5 py-1 rounded text-xs font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                                        <button type="button" onclick="setarStatus('mat-1-obs', 'nao')" id="btn-mat-1-obs-nao" class="px-2.5 py-1 rounded text-xs font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -305,10 +373,13 @@
                                 <div class="text-xs text-emerald-800 font-bold flex items-center gap-1">
                                     <i data-lucide="check-circle-2" class="w-4 h-4"></i> Certidão de Nascimento Obrigatória
                                 </div>
-                                <label class="flex items-center gap-2.5 cursor-pointer">
-                                    <input type="checkbox" id="mat-check-certidao" class="rounded text-emerald-600 focus:ring-emerald-500 w-4 h-4" onchange="verificarTransicaoEtapa2()">
+                                <div class="flex items-center justify-between pt-1">
                                     <span class="text-xs text-slate-700 font-medium">Confirmo que a Certidão de Nascimento está anexada e legível.</span>
-                                </label>
+                                    <div class="flex gap-2">
+                                        <button type="button" onclick="setarStatus('mat-certidao', 'sim')" id="btn-mat-certidao-sim" class="px-2.5 py-1 rounded text-xs font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                                        <button type="button" onclick="setarStatus('mat-certidao', 'nao')" id="btn-mat-certidao-nao" class="px-2.5 py-1 rounded text-xs font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
+                                    </div>
+                                </div>
                             </div>
 
                             <!-- Condicional de Previstos com Calculadora Gestacional -->
@@ -349,7 +420,7 @@
                                     <!-- Preenchido via Javascript -->
                                 </div>
 
-                                <!-- Checklist do Trimestre correspondente (Foto 3) -->
+                                <!-- Checklist do Trimestre correspondente (Documentos Recebidos) -->
                                 <div id="gest-documentos-trimestre" class="hidden p-3 bg-slate-50 border border-slate-200 rounded-lg space-y-2">
                                     <span class="text-xs font-bold text-slate-800 block border-b border-slate-200 pb-1.5">Checklist de Documentos do Trimestre:</span>
                                     <div id="gest-documentos-checks" class="space-y-1.5 text-xs text-slate-700">
@@ -357,18 +428,24 @@
                                     </div>
                                 </div>
 
-                                <!-- Validação das Imagens e Regras Gerais (Foto 3) -->
+                                <!-- Validação das Imagens e Regras Gerais -->
                                 <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg space-y-2">
                                     <span class="text-xs font-bold text-slate-800 block border-b border-slate-200 pb-1.5">Observações Gerais de Imagens e DPP:</span>
-                                    <div class="space-y-1.5 text-xs text-slate-700">
-                                        <label class="flex items-start gap-2.5 cursor-pointer">
-                                            <input type="checkbox" id="gest-check-legibilidade" class="mt-0.5 rounded text-indigo-600 focus:ring-indigo-500 w-3.5 h-3.5" onchange="verificarTransicaoEtapa2()">
+                                    <div class="space-y-2 text-xs text-slate-700">
+                                        <div class="flex items-center justify-between">
                                             <span>As fotos dos documentos estão nítidas e legíveis (sem cortes, tremidos ou rasuras)?</span>
-                                        </label>
-                                        <label class="flex items-start gap-2.5 cursor-pointer">
-                                            <input type="checkbox" id="gest-check-dpp-doc" class="mt-0.5 rounded text-indigo-600 focus:ring-indigo-500 w-3.5 h-3.5" onchange="verificarTransicaoEtapa2()">
-                                            <span>A DPP consta em USG, ECO, Carteirinha de Gestante, ou a cliente informou por escrito em atendimento?</span>
-                                        </label>
+                                            <div class="flex gap-1 shrink-0">
+                                                <button type="button" onclick="setarStatus('gest-legibilidade', 'sim')" id="btn-gest-legibilidade-sim" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                                                <button type="button" onclick="setarStatus('gest-legibilidade', 'nao')" id="btn-gest-legibilidade-nao" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center justify-between">
+                                            <span>A DPP consta em USG, ECO, Carteirinha de Gestante ou informada por escrito?</span>
+                                            <div class="flex gap-1 shrink-0">
+                                                <button type="button" onclick="setarStatus('gest-dpp', 'sim')" id="btn-gest-dpp-sim" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                                                <button type="button" onclick="setarStatus('gest-dpp', 'nao')" id="btn-gest-dpp-nao" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -420,140 +497,83 @@
                             <p class="text-xs text-slate-600">Assinale todas as situações excepcionais que correspondem ao perfil desta ficha:</p>
 
                             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                                <!-- Caso 1: Menor de Idade -->
                                 <div class="p-3 bg-white rounded-lg border border-slate-200">
-                                    <label class="flex items-start gap-2 cursor-pointer">
-                                        <input type="checkbox" id="mat-exc-menor" class="mt-0.5 rounded text-indigo-600" onchange="toggleExcPanel('painel-exc-menor')">
+                                    <label class="flex items-center justify-between cursor-pointer">
                                         <div class="text-xs">
                                             <span class="font-bold text-slate-800 block">Cliente Menor de Idade</span>
-                                            <span class="text-slate-500 text-[11px]">Requer documentos e assinatura do responsável.</span>
+                                            <span class="text-slate-500 text-[11px]">RG/contrato/fone resp. legal.</span>
+                                        </div>
+                                        <div class="flex gap-1 shrink-0">
+                                            <button type="button" onclick="setarStatus('exc-menor', 'sim')" id="btn-exc-menor-sim" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                                            <button type="button" onclick="setarStatus('exc-menor', 'nao')" id="btn-exc-menor-nao" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
                                         </div>
                                     </label>
-                                    <div id="painel-exc-menor" class="hidden mt-2 p-2 bg-slate-50 rounded border border-slate-100 space-y-1 text-[11px] text-slate-600">
-                                        <p class="font-semibold text-slate-700">Regras de Menor:</p>
-                                        <ul class="list-disc pl-4 space-y-0.5">
-                                            <li>Anexar o RG do Responsável Legal.</li>
-                                            <li>Contrato assinado pelo responsável informando dados de representante legal.</li>
-                                            <li>Se o RG do responsável estiver rasurado ou vencido: seguir protocolo de agendamento de RG.</li>
-                                            <li>Obrigatório o número de recado ser o do responsável legal.</li>
-                                        </ul>
-                                    </div>
                                 </div>
 
-                                <!-- Caso 2: RG Vencido / Inválido -->
                                 <div class="p-3 bg-white rounded-lg border border-slate-200">
-                                    <label class="flex items-start gap-2 cursor-pointer">
-                                        <input type="checkbox" id="mat-exc-rg" class="mt-0.5 rounded text-indigo-600" onchange="toggleExcPanel('painel-exc-rg')">
+                                    <label class="flex items-center justify-between cursor-pointer">
                                         <div class="text-xs">
                                             <span class="font-bold text-slate-800 block">RG Vencido ou Inválido</span>
-                                            <span class="text-slate-500 text-[11px]">Procedimento de regularização necessário.</span>
+                                            <span class="text-slate-500 text-[11px]">Agendar CIN + certidão + CTPS.</span>
+                                        </div>
+                                        <div class="flex gap-1 shrink-0">
+                                            <button type="button" onclick="setarStatus('exc-rg', 'sim')" id="btn-exc-rg-sim" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                                            <button type="button" onclick="setarStatus('exc-rg', 'nao')" id="btn-exc-rg-nao" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
                                         </div>
                                     </label>
-                                    <div id="painel-exc-rg" class="hidden mt-2 p-2 bg-slate-50 rounded border border-slate-100 space-y-1 text-[11px] text-slate-600">
-                                        <p class="font-semibold text-slate-700">Exigências:</p>
-                                        <ul class="list-disc pl-4 space-y-0.5">
-                                            <li>Ciente sobre a necessidade de renovação.</li>
-                                            <li>Agendar emissão da nova CIN (anexar print enviado para a cliente).</li>
-                                            <li>Verificar se possui certidão de nascimento/casamento (se não, orientar nova via).</li>
-                                            <li>Sem vagas: anexar print da tentativa e combinar comparecimento presencial.</li>
-                                            <li>Solicitar CTPS para auxiliar.</li>
-                                        </ul>
-                                    </div>
                                 </div>
 
-                                <!-- Caso 3: Cliente saiu Gestante de Empresa -->
                                 <div class="p-3 bg-white rounded-lg border border-slate-200">
-                                    <label class="flex items-start gap-2 cursor-pointer">
-                                        <input type="checkbox" id="mat-exc-saida" class="mt-0.5 rounded text-indigo-600" onchange="toggleExcPanel('painel-exc-saida')">
+                                    <label class="flex items-center justify-between cursor-pointer">
                                         <div class="text-xs">
                                             <span class="font-bold text-slate-800 block">Saída Gestante da Empresa</span>
-                                            <span class="text-slate-500 text-[11px]">Justa Causa / Sem Justa causa.</span>
+                                            <span class="text-slate-500 text-[11px]">Motivo / rescisão / ciente ação.</span>
+                                        </div>
+                                        <div class="flex gap-1 shrink-0">
+                                            <button type="button" onclick="setarStatus('exc-saida', 'sim')" id="btn-exc-saida-sim" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                                            <button type="button" onclick="setarStatus('exc-saida', 'nao')" id="btn-exc-saida-nao" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
                                         </div>
                                     </label>
-                                    <div id="painel-exc-saida" class="hidden mt-2 p-2 bg-slate-50 rounded border border-slate-100 space-y-1 text-[11px] text-slate-600">
-                                        <p class="font-semibold text-slate-700">Regras de Desligamento:</p>
-                                        <ul class="list-disc pl-4 space-y-0.5">
-                                            <li>Saída até 3 meses: registrar motivo da saída.</li>
-                                            <li>Saída acima de 4 meses: anexar comprovação do motivo do desligamento.</li>
-                                            <li>Justa causa: ciente da cliente de que não processará a empresa.</li>
-                                            <li>Demissão sem justa causa (acima de 4 meses): anexar ciente de não processar a empresa e a rescisão de contrato para comprovar os valores recebidos.</li>
-                                        </ul>
-                                    </div>
                                 </div>
 
-                                <!-- Caso 4: Adoção -->
                                 <div class="p-3 bg-white rounded-lg border border-slate-200">
-                                    <label class="flex items-start gap-2 cursor-pointer">
-                                        <input type="checkbox" id="mat-exc-adocao" class="mt-0.5 rounded text-indigo-600" onchange="toggleExcPanel('painel-exc-adocao')">
+                                    <label class="flex items-center justify-between cursor-pointer">
                                         <div class="text-xs">
                                             <span class="font-bold text-slate-800 block">Adoção</span>
-                                            <span class="text-slate-500 text-[11px]">Termo de guarda ou nova certidão.</span>
+                                            <span class="text-slate-500 text-[11px]">Termo guarda ou nova certidão.</span>
+                                        </div>
+                                        <div class="flex gap-1 shrink-0">
+                                            <button type="button" onclick="setarStatus('exc-adocao', 'sim')" id="btn-exc-adocao-sim" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                                            <button type="button" onclick="setarStatus('exc-adocao', 'nao')" id="btn-exc-adocao-nao" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
                                         </div>
                                     </label>
-                                    <div id="painel-exc-adocao" class="hidden mt-2 p-2 bg-slate-50 rounded border border-slate-100 space-y-1 text-[11px] text-slate-600">
-                                        <p class="font-semibold text-slate-700">Regras de Adoção:</p>
-                                        <ul class="list-disc pl-4 space-y-0.5">
-                                            <li>Anexar termo de guarda para fins de adoção ou nova certidão de nascimento.</li>
-                                        </ul>
-                                    </div>
                                 </div>
 
-                                <!-- Caso 5: Casos Presenciais -->
                                 <div class="p-3 bg-white rounded-lg border border-slate-200">
-                                    <label class="flex items-start gap-2 cursor-pointer">
-                                        <input type="checkbox" id="mat-exc-presencial" class="mt-0.5 rounded text-indigo-600" onchange="toggleExcPanel('painel-exc-presencial')">
+                                    <label class="flex items-center justify-between cursor-pointer">
                                         <div class="text-xs">
-                                            <span class="font-bold text-slate-800 block">Presencial (RJ, SC, Montenegro, Caxias)</span>
-                                            <span class="text-slate-500 text-[11px]">Assinaturas físicas e coordenação.</span>
+                                            <span class="font-bold text-slate-800 block">Presencial (RJ, SC, Mont/Caxias)</span>
+                                            <span class="text-slate-500 text-[11px]">Assinados ou obs. coordenador.</span>
+                                        </div>
+                                        <div class="flex gap-1 shrink-0">
+                                            <button type="button" onclick="setarStatus('exc-presencial', 'sim')" id="btn-exc-presencial-sim" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                                            <button type="button" onclick="setarStatus('exc-presencial', 'nao')" id="btn-exc-presencial-nao" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
                                         </div>
                                     </label>
-                                    <div id="painel-exc-presencial" class="hidden mt-2 p-2 bg-slate-50 rounded border border-slate-100 space-y-1 text-[11px] text-slate-600">
-                                        <p class="font-semibold text-slate-700">Casos Presenciais:</p>
-                                        <ul class="list-disc pl-4 space-y-0.5">
-                                            <li>Contrato e procuração assinados fisicamente.</li>
-                                            <li>Se morar perto do escritório, mas se recusar a comparecer, registrar observação do coordenador, confirmando ciência do caso e justificativa.</li>
-                                        </ul>
-                                    </div>
                                 </div>
 
-                                <!-- Caso 6: Contratos MG -->
                                 <div class="p-3 bg-white rounded-lg border border-slate-200">
-                                    <label class="flex items-start gap-2 cursor-pointer">
-                                        <input type="checkbox" id="mat-exc-mg" class="mt-0.5 rounded text-indigo-600" onchange="toggleExcPanel('painel-exc-mg')">
+                                    <label class="flex items-center justify-between cursor-pointer">
                                         <div class="text-xs">
                                             <span class="font-bold text-slate-800 block">Contratos MG</span>
-                                            <span class="text-slate-500 text-[11px]">Print de envio e previsões.</span>
+                                            <span class="text-slate-500 text-[11px]">Print envio + previsão assinatura.</span>
+                                        </div>
+                                        <div class="flex gap-1 shrink-0">
+                                            <button type="button" onclick="setarStatus('exc-mg', 'sim')" id="btn-exc-mg-sim" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                                            <button type="button" onclick="setarStatus('exc-mg', 'nao')" id="btn-exc-mg-nao" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
                                         </div>
                                     </label>
-                                    <div id="painel-exc-mg" class="hidden mt-2 p-2 bg-slate-50 rounded border border-slate-100 space-y-1 text-[11px] text-slate-600">
-                                        <p class="font-semibold text-slate-700">Contratos MG:</p>
-                                        <ul class="list-disc pl-4 space-y-0.5">
-                                            <li>Contrato e procuração anexados no processo.</li>
-                                            <li>Print comprovando o envio dos documentos para a cliente.</li>
-                                            <li>Registrar previsão de assinatura e envio dos termos.</li>
-                                        </ul>
-                                    </div>
                                 </div>
-
-                                <!-- Caso 7: Casos de DARF de Complementação -->
-                                <div class="p-3 bg-white rounded-lg border border-slate-200 md:col-span-2 lg:col-span-3">
-                                    <label class="flex items-start gap-2 cursor-pointer">
-                                        <input type="checkbox" id="mat-exc-darf" class="mt-0.5 rounded text-indigo-600" onchange="toggleExcPanel('painel-exc-darf')">
-                                        <div class="text-xs">
-                                            <span class="font-bold text-slate-800 block">Casos de DARF de Complementação</span>
-                                            <span class="text-slate-500 text-[11px]">DARF, ciente, cooperativa e previsão.</span>
-                                        </div>
-                                    </label>
-                                    <div id="painel-exc-darf" class="hidden mt-2 p-2.5 bg-slate-50 rounded border border-slate-100 space-y-1 text-[11px] text-slate-600">
-                                        <p class="font-semibold text-slate-700">Protocolo DARF:</p>
-                                        <ul class="list-disc pl-4 space-y-1">
-                                            <li>DARF anexada e print de envio para a cliente.</li>
-                                            <li>Cliente ciente da complementação e ciente da previsão de pagamento.</li>
-                                            <li><strong>Ajuste de ficha / Cooperativas:</strong> Quando o cadastro exigir ajuste para reduzir o valor da DARF, o Setor de Contabilizações gera e envia no grupo, mas o ciente da cliente já deve estar anexado no processo.</li>
-                                        </ul>
-                                    </div>
-                                </div>
-
                             </div>
 
                             <div class="p-3 bg-indigo-50 rounded-lg flex items-center justify-between border border-indigo-100 mt-4">
@@ -566,7 +586,7 @@
                     </div>
                 </div>
 
-                <!-- CONTEÚDO: OUTROS BENEFÍCIOS (PAINÉIS DINÂMICOS CONFORME SELEÇÃO) -->
+                <!-- CONTEÚDO: OUTROS BENEFÍCIOS -->
                 <div id="conteudo-generico" class="p-6 space-y-6 hidden">
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-slate-100 pb-4">
                         <div>
@@ -578,7 +598,6 @@
                         </div>
                     </div>
 
-                    <!-- Div de itens dinâmicos do checklist para outros benefícios -->
                     <div id="lista-checklist-generico" class="space-y-4">
                         <!-- Gerado via javascript -->
                     </div>
@@ -597,14 +616,14 @@
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <div class="flex items-center gap-2">
                         <i data-lucide="file-text" class="w-5 h-5 text-indigo-600"></i>
-                        <h3 class="font-bold text-slate-800 text-sm">Resumo da Análise e Conformidade</h3>
+                        <h3 class="font-bold text-slate-800 text-sm">Resumo da Análise, Conformidade e Pendências</h3>
                     </div>
                     <button onclick="copiarResumo()" class="text-indigo-600 hover:text-indigo-800 text-xs font-semibold flex items-center gap-1.5">
                         <i data-lucide="copy" class="w-4 h-4"></i> Copiar para Área de Transferência
                     </button>
                 </div>
 
-                <div class="bg-slate-900 text-slate-300 p-4 rounded-xl font-mono text-xs space-y-1 h-44 overflow-y-auto whitespace-pre-wrap leading-relaxed" id="bloco-resumo">
+                <div class="bg-slate-900 text-slate-300 p-4 rounded-xl font-mono text-xs space-y-1 h-56 overflow-y-auto whitespace-pre-wrap leading-relaxed" id="bloco-resumo">
 --- CHECKLIST DE CONTABILIZAÇÃO ---
 Complete a checagem das etapas para gerar o resumo de conformidade.
                 </div>
@@ -619,8 +638,95 @@ Complete a checagem das etapas para gerar o resumo de conformidade.
 
     <!-- Scripts de Controle -->
     <script>
-        // Dados de todos os checklists para os benefícios adicionais (do arquivo PDF anexado)
+        // Mapeamento de status de cada item
+        const estadoItens = {};
+
+        // Rótulos descritivos dos itens
+        const rotulosItens = {
+            'geral-1': '1. RG Aberto (Frente/verso legível)',
+            'geral-2': '2. Contrato Assinado por IP',
+            'geral-3': '3. Ciente do GOV',
+            'geral-4': '4. CNIS Atualizado (Conferir nome c/ RG)',
+            'geral-5': '5. Comprovante de Endereço (Conferir plataforma)',
+            'geral-6': '6. Ligação de Finalização',
+            'geral-7': '7. PRINT e Link da Rede Social',
+            'geral-8': '8. PRINT do APP enviado',
+            'geral-9': '9. PRINT do contrato e procuração enviados',
+            'geral-10': '10. E-mail cadastrado',
+            'geral-11': '11. Dois números p/ Recado (Nome + parentesco; +1 s/ rede)',
+            'geral-12': '12. Observações sobre direito, atendimento e perfil',
+            'geral-13': '13. Conferir Contabilização do cadastro',
+            'geral-14': '14. Conferir dados Meu INSS/GOV',
+            'geral-15': '15. Simular ajuste / Confirmar Dados Divergentes',
+            'bio-1': 'Biometria: 1. Ciente da coleta biométrica',
+            'bio-2': 'Biometria: 2. Agendar comparecimento (print envio)',
+            'bio-3': 'Biometria: 3. Sem vagas (print tentativa + data presencial)',
+            'mat-1-dados': 'Salário Maternidade - Dados Pessoais',
+            'mat-1-recados': 'Salário Maternidade - Telefones de Recado',
+            'mat-1-contrato': 'Salário Maternidade - Contrato e Procuração',
+            'mat-1-obs': 'Salário Maternidade - Observações Padrão',
+            'mat-certidao': 'Salário Maternidade - Certidão de Nascimento',
+            'gest-legibilidade': 'Salário Maternidade - Legibilidade de Docs (Gestante)',
+            'gest-dpp': 'Salário Maternidade - Comprovação de DPP (Gestante)',
+            'exc-menor': 'Exceção: Cliente Menor de Idade',
+            'exc-rg': 'Exceção: RG Vencido ou Inválido (CIN/Certidão/CTPS)',
+            'exc-saida': 'Exceção: Saída Gestante da Empresa',
+            'exc-adocao': 'Exceção: Adoção',
+            'exc-presencial': 'Exceção: Presencial (RJ, SC, Montenegro e Caxias/RS)',
+            'exc-mg': 'Exceção: Contratos MG'
+        };
+
+        function setarStatus(itemId, valor) {
+            estadoItens[itemId] = valor;
+
+            const btnSim = document.getElementById(`btn-${itemId}-sim`);
+            const btnNao = document.getElementById(`btn-${itemId}-nao`);
+
+            if (btnSim && btnNao) {
+                if (valor === 'sim') {
+                    btnSim.classList.add('btn-sim-ativo');
+                    btnNao.classList.remove('btn-nao-ativo');
+                } else if (valor === 'nao') {
+                    btnNao.classList.add('btn-nao-ativo');
+                    btnSim.classList.remove('btn-sim-ativo');
+                }
+            }
+
+            atualizarProgressoGeral();
+            verificarTransicaoEtapa1();
+            verificarTransicaoEtapa2();
+            gerarRelatorio();
+        }
+
+        function resetarTudo() {
+            for (const key in estadoItens) {
+                delete estadoItens[key];
+            }
+            document.querySelectorAll('button[id^="btn-"]').forEach(btn => {
+                btn.classList.remove('btn-sim-ativo', 'btn-nao-ativo');
+            });
+            document.querySelectorAll('input[name="mat-tipo-caso"]').forEach(r => r.checked = false);
+            document.getElementById('mat-cond-nascido').classList.add('hidden');
+            document.getElementById('mat-cond-previsto').classList.add('hidden');
+            document.getElementById('mat-direito-tipo').value = '';
+            document.getElementById('painel-direito-ajuda').classList.add('hidden');
+            tipoCasoMaternidade = '';
+            gestanteTrimestre = 0;
+            esconderEtapaApartir(2);
+            document.getElementById('progresso-etapa-barra').style.width = "0%";
+            atualizarProgressoGeral();
+            gerarRelatorio();
+        }
+
         const checklistsBeneficios = {
+            'pab': {
+                titulo: "PAB - Solicitação de Pagamento não Recebido",
+                categoria: "Pagamento Alternativo de Benefício",
+                itens: [
+                    { id: "pab-1", desc: "HC (Histórico de Crédito) atualizado.", obs: "Verificar competências e valores não recebidos." },
+                    { id: "pab-2", desc: "Contrato físico e procuração assinados anexados na plataforma.", obs: "Obrigatório nos casos em que o valor do PAB for maior que o valor do salário maternidade." }
+                ]
+            },
             'auxilio-reclusao': {
                 titulo: "Auxílio Reclusão",
                 categoria: "Análise Previdenciária",
@@ -695,7 +801,7 @@ Complete a checagem das etapas para gerar o resumo de conformidade.
                 categoria: "Direito de Dependentes",
                 itens: [
                     { id: "pen-1", desc: "RG / CPF do falecido(a).", obs: "Imprescindível." },
-                    { id: "pen-2", desc: "Certidão de Óbito.", obs: "Comprovação do fato gerador." },
+                    { id: "pen-2", desc: "Certidão de Óbito oficial.", obs: "Comprovação do fato gerador." },
                     { id: "pen-3", desc: "RG frente e verso do responsável legal, caso o requerente dependente seja menor de 18 anos.", obs: "Necessário para representação administrativa." },
                     { id: "pen-4", desc: "Termo de responsabilidade assinado pelo responsável legal, quando aplicável.", obs: "Se aplicável dependência jurídica." },
                     { id: "pen-5", desc: "CNIS, CTPS do falecido ou outras comprovações robustas de vínculos dele.", obs: "Garante que o falecido detinha qualidade de segurado na data do óbito." },
@@ -717,27 +823,22 @@ Complete a checagem das etapas para gerar o resumo de conformidade.
             }
         };
 
-        // Estado do Aplicativo
         let abaAtiva = 'salario-maternidade';
-        let tipoCasoMaternidade = ''; // 'nascido' ou 'previsto'
-        let gestanteTrimestre = 0; // 1, 2 ou 3
+        let tipoCasoMaternidade = ''; 
+        let gestanteTrimestre = 0; 
 
-        // Inicializar aplicação
         window.onload = function() {
             lucide.createIcons();
-            // Preencher data de hoje padrão na calculadora gestacional
             const hoje = new Date().toISOString().split('T')[0];
-            document.getElementById('gest-data-hoje').value = hoje;
+            const elHoje = document.getElementById('gest-data-hoje');
+            if (elHoje) elHoje.value = hoje;
             
             atualizarProgressoGeral();
             gerarRelatorio();
         }
 
-        // Troca de Abas
         function selecionarAba(abaId) {
             abaAtiva = abaId;
-            
-            // Alterar classes das abas de navegação
             const abasContainer = document.getElementById('abas-container');
             const botoes = abasContainer.getElementsByTagName('button');
             
@@ -749,7 +850,6 @@ Complete a checagem das etapas para gerar o resumo de conformidade.
                 }
             }
 
-            // Alternar painéis visíveis
             const painelMat = document.getElementById('conteudo-salario-maternidade');
             const painelGen = document.getElementById('conteudo-generico');
 
@@ -765,7 +865,6 @@ Complete a checagem das etapas para gerar o resumo de conformidade.
             gerarRelatorio();
         }
 
-        // Renderiza Checkbox dinâmicos para outras abas de benefícios
         function configurarAbaGenerica(abaId) {
             const dados = checklistsBeneficios[abaId];
             if (!dados) return;
@@ -774,98 +873,73 @@ Complete a checagem das etapas para gerar o resumo de conformidade.
             document.getElementById('txt-generico-titulo').innerText = dados.titulo;
 
             const container = document.getElementById('lista-checklist-generico');
-            container.innerHTML = ""; // Limpa anterior
+            container.innerHTML = "";
 
             dados.itens.forEach(item => {
+                const statusAtual = estadoItens[`gen-${item.id}`];
+                const simClass = statusAtual === 'sim' ? 'btn-sim-ativo' : '';
+                const naoClass = statusAtual === 'nao' ? 'btn-nao-ativo' : '';
                 const itemHtml = `
-                    <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-xl flex items-start gap-3 hover:border-indigo-200 transition-colors">
-                        <input type="checkbox" id="gen-chk-${item.id}" class="mt-1 rounded text-indigo-600 focus:ring-indigo-500 w-4.5 h-4.5 cursor-pointer" onchange="gerarRelatorio()">
+                    <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-xl flex items-start justify-between gap-3 hover:border-indigo-200 transition-colors">
                         <div class="space-y-1">
-                            <label for="gen-chk-${item.id}" class="text-xs font-semibold text-slate-800 cursor-pointer block">${item.desc}</label>
+                            <span class="text-xs font-semibold text-slate-800 block">${item.desc}</span>
                             <p class="text-[11px] text-indigo-600 font-medium flex items-center gap-1">
                                 <i data-lucide="info" class="w-3.5 h-3.5"></i> ${item.obs}
                             </p>
                         </div>
+                        <div class="flex gap-1 shrink-0">
+                            <button type="button" onclick="setarStatus('gen-${item.id}', 'sim')" id="btn-gen-${item.id}-sim" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100 ${simClass}">🟢 Sim</button>
+                            <button type="button" onclick="setarStatus('gen-${item.id}', 'nao')" id="btn-gen-${item.id}-nao" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-red-100 ${naoClass}">🔴 Não</button>
+                        </div>
                     </div>
                 `;
                 container.innerHTML += itemHtml;
+                rotulosItens[`gen-${item.id}`] = `${dados.titulo}: ${item.desc}`;
             });
 
-            // Recriar ícones do Lucide após inserir dinamicamente
             lucide.createIcons();
         }
 
-        // ATUALIZAÇÃO DO PROGRESSO DOS DOCUMENTOS GERAIS
         function atualizarProgressoGeral() {
-            const checklistContainer = document.getElementById('checklist-obrigatorio');
-            const checkboxes = checklistContainer.querySelectorAll('input[type="checkbox"]');
-            
-            let checados = 0;
-            checkboxes.forEach(chk => {
-                if (chk.checked) checados++;
+            const idsGerais = ['geral-1','geral-2','geral-3','geral-4','geral-5','geral-6','geral-7','geral-8','geral-9','geral-10','geral-11','geral-12','geral-13','geral-14','geral-15'];
+            let respondidos = 0;
+            idsGerais.forEach(id => {
+                if (estadoItens[id] === 'sim' || estadoItens[id] === 'nao') respondidos++;
             });
 
-            const total = checkboxes.length;
-            const percentual = Math.round((checados / total) * 100);
-
-            // Atualiza interface do progresso geral
-            document.getElementById('txt-progresso-geral').innerText = `${checados}/${total} (${percentual}%)`;
+            const percentual = Math.round((respondidos / 15) * 100);
+            document.getElementById('txt-progresso-geral').innerText = `${respondidos}/15 (${percentual}%)`;
             document.getElementById('bar-progresso-geral').style.width = `${percentual}%`;
-
-            if (percentual === 100) {
-                document.getElementById('bar-progresso-geral').className = "bg-emerald-500 h-full w-0 progress-bar";
-            } else {
-                document.getElementById('bar-progresso-geral').className = "bg-indigo-600 h-full w-0 progress-bar";
-            }
-
             gerarRelatorio();
         }
 
-        // FUNÇÕES PROGRESSIVAS DO SALÁRIO MATERNIDADE
-
-        // ETAPA 1 -> ETAPA 2
         function verificarTransicaoEtapa1() {
-            const chkDados = document.getElementById('mat-1-dados').checked;
-            const chkContrato = document.getElementById('mat-1-contrato').checked;
-            const chkObs = document.getElementById('mat-1-obs').checked;
-            const chkRecados = document.getElementById('mat-1-recados').checked;
+            const idsEtapa1 = ['mat-1-dados', 'mat-1-recados', 'mat-1-contrato', 'mat-1-obs'];
+            let respondidas = 0;
+            idsEtapa1.forEach(id => {
+                if (estadoItens[id] === 'sim' || estadoItens[id] === 'nao') respondidas++;
+            });
 
             const etapa2 = document.getElementById('etapa-maternidade-2');
             const bullet2 = document.getElementById('bullet-etapa-2');
             const barra = document.getElementById('progresso-etapa-barra');
 
-            if (chkDados && chkContrato && chkObs && chkRecados) {
-                // Habilitar Etapa 2
+            if (respondidas === 4) {
                 etapa2.classList.remove('hidden');
                 setTimeout(() => etapa2.classList.remove('opacity-0'), 50);
-                
                 bullet2.className = "z-10 w-8 h-8 rounded-full flex items-center justify-center bg-indigo-600 text-white text-xs font-bold transition-all shadow";
                 barra.style.width = "33%";
             } else {
-                // Esconder Etapas 2, 3 e 4 se desmarcado algum da Etapa 1
                 esconderEtapaApartir(2);
                 barra.style.width = "0%";
             }
             gerarRelatorio();
         }
 
-        // Alterna entre nascido / previsto
         function alterarTipoCasoMaternidade(tipo) {
             tipoCasoMaternidade = tipo;
             const condNascido = document.getElementById('mat-cond-nascido');
             const condPrevisto = document.getElementById('mat-cond-previsto');
-
-            // Resetar checks das condicionais de nascimento ao alternar
-            document.getElementById('mat-check-certidao').checked = false;
-            
-            // Resetar calculadora
-            document.getElementById('gest-data-dpp').value = "";
-            document.getElementById('res-dias-parto').innerText = "-";
-            document.getElementById('res-semanas-restantes').innerText = "-";
-            document.getElementById('res-semana-atual').innerText = "-";
-            document.getElementById('gest-resultado-trimestre').className = "hidden";
-            document.getElementById('gest-documentos-trimestre').classList.add('hidden');
-            gestanteTrimestre = 0;
 
             if (tipo === 'nascido') {
                 condNascido.classList.remove('hidden');
@@ -874,26 +948,22 @@ Complete a checagem das etapas para gerar o resumo de conformidade.
                 condPrevisto.classList.remove('hidden');
                 condNascido.classList.add('hidden');
             }
-
             verificarTransicaoEtapa2();
         }
 
-        // CÁLCULO DA IDADE GESTACIONAL (Conforme regras fornecidas)
+        // CÁLCULO COMPLETO DE IDADE GESTACIONAL + DOCUMENTOS DO TRIMESTRE
         function calcularIdadeGestacional() {
             const dataHojeVal = document.getElementById('gest-data-hoje').value;
             const dataDppVal = document.getElementById('gest-data-dpp').value;
-
             if (!dataHojeVal || !dataDppVal) return;
 
             const dataHoje = new Date(dataHojeVal);
             const dataDpp = new Date(dataDppVal);
-
-            // 1. Diferença em dias
             const diferencaTempo = dataDpp - dataHoje;
             const diasFaltam = Math.ceil(diferencaTempo / (1000 * 60 * 60 * 24));
 
             if (diasFaltam < 0) {
-                document.getElementById('res-dias-parto').innerText = "Data Passada";
+                document.getElementById('res-dias-parto').innerText = "Passada";
                 document.getElementById('res-semanas-restantes').innerText = "0";
                 document.getElementById('res-semana-atual').innerText = "40+";
                 gestanteTrimestre = 3;
@@ -901,28 +971,23 @@ Complete a checagem das etapas para gerar o resumo de conformidade.
                 return;
             }
 
-            // 2. Semanas Restantes (Dias que faltam dividido por 7)
             const semanasRestantes = Math.round(diasFaltam / 7);
-
-            // 3. Semana Atual (40 - semanas restantes)
             let semanaAtual = 40 - semanasRestantes;
             if (semanaAtual < 1) semanaAtual = 1;
             if (semanaAtual > 40) semanaAtual = 40;
 
-            // Renderizar na tela
             document.getElementById('res-dias-parto').innerText = diasFaltam;
             document.getElementById('res-semanas-restantes').innerText = semanasRestantes;
             document.getElementById('res-semana-atual').innerText = semanaAtual;
 
-            // 4. Determinar o Trimestre (Conforme imagem 2)
             const resTrimestre = document.getElementById('gest-resultado-trimestre');
             resTrimestre.classList.remove('hidden');
 
-            if (semanaAtual >= 1 && semanaAtual <= 13) {
+            if (semanaAtual <= 13) {
                 gestanteTrimestre = 1;
                 resTrimestre.className = "p-3 rounded-lg text-center font-bold text-xs uppercase tracking-wide bg-pink-100 text-pink-800 border border-pink-200";
                 resTrimestre.innerHTML = `<i data-lucide="flower" class="w-4 h-4 inline mr-1"></i> Identificado: 1º Trimestre (${semanaAtual}ª Semana)`;
-            } else if (semanaAtual >= 14 && semanaAtual <= 26) {
+            } else if (semanaAtual <= 26) {
                 gestanteTrimestre = 2;
                 resTrimestre.className = "p-3 rounded-lg text-center font-bold text-xs uppercase tracking-wide bg-purple-100 text-purple-800 border border-purple-200";
                 resTrimestre.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4 inline mr-1"></i> Identificado: 2º Trimestre (${semanaAtual}ª Semana)`;
@@ -937,7 +1002,7 @@ Complete a checagem das etapas para gerar o resumo de conformidade.
             verificarTransicaoEtapa2();
         }
 
-        // ATUALIZA CHECKLIST DE DOCUMENTOS CONFORME TRIMESTRE (Conforme imagem 3)
+        // MONTA OS OPÇÕES DE DOCUMENTOS DO TRIMESTRE COM BOTOES SIM/NÃO
         function atualizarDocumentosTrimestre() {
             const containerDoc = document.getElementById('gest-documentos-trimestre');
             const containerChecks = document.getElementById('gest-documentos-checks');
@@ -950,56 +1015,48 @@ Complete a checagem das etapas para gerar o resumo de conformidade.
                 docs = [
                     { id: "gest-doc-b40", label: "Beta com menos de 40 dias;" },
                     { id: "gest-doc-u30", label: "USG com menos de 30 dias;" },
-                    { id: "gest-doc-b40c45", label: "Beta com mais de 40 dias + Carteira de gestante com acompanhamento menor de 45 dias;" },
-                    { id: "gest-doc-b40usg", label: "Beta com mais de 40 dias + USG marcada;" },
-                    { id: "gest-doc-b40sol", label: "Beta com mais de 40 dias + Solicitação de exames ou exames realizados após o Beta;" },
-                    { id: "gest-doc-cartdpp", label: "Carteira de gestante com DPP e acompanhamento com menos de 45 dias + Solicitação ou agendamento de USG;" },
-                    { id: "gest-doc-usg30", label: "USG com mais de 30 dias + Carteira de gestante com DPP e acompanhamentos com menos de 45 dias." }
+                    { id: "gest-doc-b40c45", label: "Beta com +40 dias + Carteira de gestante (acompanhamento <45 dias);" },
+                    { id: "gest-doc-b40usg", label: "Beta com +40 dias + USG marcada;" },
+                    { id: "gest-doc-b40sol", label: "Beta com +40 dias + Exames realizados após Beta;" },
+                    { id: "gest-doc-cartdpp", label: "Carteira com DPP (acompanhamento <45 dias) + Agendamento de USG;" },
+                    { id: "gest-doc-usg30", label: "USG com +30 dias + Carteira de gestante (acompanhamento <45 dias)." }
                 ];
             } else if (gestanteTrimestre === 2) {
                 docs = [
                     { id: "gest-doc-u2_30", label: "USG com menos de 30 dias;" },
-                    { id: "gest-doc-u2_30c45", label: "USG com mais de 30 dias + Carteira de gestante com DPP e acompanhamentos com menos de 45 dias;" },
-                    { id: "gest-doc-b2_30", label: "Beta com menos de 30 dias + Carteira de gestante com acompanhamentos com menos de 45 dias + Solicitação ou agendamento de USG." }
+                    { id: "gest-doc-u2_30c45", label: "USG com +30 dias + Carteira com DPP (acompanhamentos <45 dias);" },
+                    { id: "gest-doc-b2_30", label: "Beta com <30 dias + Carteira com acompanhamento <45 dias + Agendamento USG." }
                 ];
             } else if (gestanteTrimestre === 3) {
                 docs = [
                     { id: "gest-doc-u3_24", label: "USG com IG de 24 semanas;" },
-                    { id: "gest-doc-u3_24d60", label: "USG menor que 24 semanas dentro de 60 dias + Carteira de gestante com acompanhamento dentro de 45 dias." }
+                    { id: "gest-doc-u3_24d60", label: "USG <24 semanas dentro de 60 dias + Carteira (acompanhamento <45 dias)." }
                 ];
             }
 
-            // Renderizar checklist
             docs.forEach((d, index) => {
-                const labelCompleto = `<strong>Opção ${index + 1}:</strong> ${d.label}`;
+                const itemId = d.id;
+                rotulosItens[itemId] = `Trimestre ${gestanteTrimestre} Doc Opção ${index+1}: ${d.label}`;
                 containerChecks.innerHTML += `
-                    <label class="flex items-start gap-2.5 cursor-pointer p-2 bg-white rounded border border-slate-200 hover:border-indigo-300 transition-colors">
-                        <input type="radio" name="documento-gestante-opcao" id="${d.id}" class="mt-0.5 text-indigo-600 focus:ring-indigo-500 w-4 h-4" onchange="verificarTransicaoEtapa2()">
-                        <span>${labelCompleto}</span>
-                    </label>
+                    <div class="flex items-center justify-between p-2 bg-white rounded border border-slate-200 gap-2">
+                        <span><strong>Opção ${index + 1}:</strong> ${d.label}</span>
+                        <div class="flex gap-1 shrink-0">
+                            <button type="button" onclick="setarStatus('${itemId}', 'sim')" id="btn-${itemId}-sim" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
+                            <button type="button" onclick="setarStatus('${itemId}', 'nao')" id="btn-${itemId}-nao" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-red-100">🔴 Não</button>
+                        </div>
+                    </div>
                 `;
             });
         }
 
-        // ETAPA 2 -> ETAPA 3
         function verificarTransicaoEtapa2() {
-            const certidaoOk = document.getElementById('mat-check-certidao').checked;
-
-            // Validação de gestante (calculadora e regras da Foto 3)
-            let gestanteOk = false;
-            if (tipoCasoMaternidade === 'previsto' && gestanteTrimestre > 0) {
-                const legibilidadeOk = document.getElementById('gest-check-legibilidade').checked;
-                const dppDocOk = document.getElementById('gest-check-dpp-doc').checked;
-                
-                // Precisa ter selecionado pelo menos uma das opções de documento do trimestre
-                const opcoesDocs = document.getElementsByName('documento-gestante-opcao');
-                let docSelecionado = false;
-                opcoesDocs.forEach(opt => {
-                    if (opt.checked) docSelecionado = true;
-                });
-
-                if (legibilidadeOk && dppDocOk && docSelecionado) {
-                    gestanteOk = true;
+            let etapa2Pronta = false;
+            if (tipoCasoMaternidade === 'nascido') {
+                if (estadoItens['mat-certidao'] === 'sim' || estadoItens['mat-certidao'] === 'nao') etapa2Pronta = true;
+            } else if (tipoCasoMaternidade === 'previsto' && gestanteTrimestre > 0) {
+                if ((estadoItens['gest-legibilidade'] === 'sim' || estadoItens['gest-legibilidade'] === 'nao') &&
+                    (estadoItens['gest-dpp'] === 'sim' || estadoItens['gest-dpp'] === 'nao')) {
+                    etapa2Pronta = true;
                 }
             }
 
@@ -1007,14 +1064,9 @@ Complete a checagem das etapas para gerar o resumo de conformidade.
             const bullet3 = document.getElementById('bullet-etapa-3');
             const barra = document.getElementById('progresso-etapa-barra');
 
-            let transicao = false;
-            if (tipoCasoMaternidade === 'nascido' && certidaoOk) transicao = true;
-            if (tipoCasoMaternidade === 'previsto' && gestanteOk) transicao = true;
-
-            if (transicao) {
+            if (etapa2Pronta) {
                 etapa3.classList.remove('hidden');
                 setTimeout(() => etapa3.classList.remove('opacity-0'), 50);
-
                 bullet3.className = "z-10 w-8 h-8 rounded-full flex items-center justify-center bg-indigo-600 text-white text-xs font-bold transition-all shadow";
                 barra.style.width = "66%";
             } else {
@@ -1024,7 +1076,7 @@ Complete a checagem das etapas para gerar o resumo de conformidade.
             gerarRelatorio();
         }
 
-        // ETAPA 3 -> ETAPA 4 (Alterar Direito)
+        // DETALHES COMPLETOS DAS EXIGÊNCIAS NA ETAPA 3
         function alterarDireitoMaternidade(opcao) {
             const painelAjuda = document.getElementById('painel-direito-ajuda');
             const etapa4 = document.getElementById('etapa-maternidade-4');
@@ -1056,29 +1108,28 @@ Complete a checagem das etapas para gerar o resumo de conformidade.
                     classesBorda = "bg-amber-50 border-amber-200 text-amber-950";
                     conteudoAjuda = `
                         <div class="font-bold flex items-center gap-1.5"><i data-lucide="alert-circle" class="w-4 h-4 text-amber-600"></i> Vínculo Intermitente Selecionado</div>
-                        <p class="text-slate-600 mt-1">Como a cliente possui vínculo intermitente fora de convocatória, exige-se a devida comprovação desse vínculo para andamento.</p>
+                        <p class="text-slate-600 mt-1">Exige-se 3 documentos de comprovação conforme Art. 48 da IN 128/2022 (CTPS, ficha de registro, contracheques, rescisão, declaração empregador, FGTS, contratos).</p>
                     `;
                     break;
                 case 'vinculo-pext':
                     classesBorda = "bg-indigo-50 border-indigo-200 text-indigo-950";
                     conteudoAjuda = `
                         <div class="font-bold flex items-center gap-1.5"><i data-lucide="file-text" class="w-4 h-4 text-indigo-600"></i> Vínculo PEXT Selecionado</div>
-                        <p class="text-slate-600 mt-1">Necessita da documentação do vínculo para comprovação (Ex: 3 documentos conforme Art. 48 da IN 128/2022, tais como carteira de trabalho, rescisão ou contracheques).</p>
+                        <p class="text-slate-600 mt-1">Três documentos de comprovação conforme Art. 48 da IN 128/2022 (CTPS, ficha de registro, contracheques, rescisão de contrato, declaração do empregador, FGTS, contratos de trabalho).</p>
                     `;
                     break;
                 case 'gps-darf':
                     classesBorda = "bg-sky-50 border-sky-200 text-sky-950";
                     conteudoAjuda = `
-                        <div class="font-bold flex items-center gap-1.5"><i data-lucide="clipboard-list" class="w-4 h-4 text-blue-600"></i> GPS e DARFs Selecionado</div>
-                        <p class="text-slate-700 mt-1 font-semibold">Exigências:</p>
+                        <div class="font-bold flex items-center gap-1.5"><i data-lucide="clipboard-list" class="w-4 h-4 text-blue-600"></i> GPS e DARFs Pagas pelo Escritório Selecionado</div>
+                        <p class="text-slate-700 mt-1 font-semibold">Checklist de Conferência:</p>
                         <ul class="text-slate-600 mt-2 list-disc pl-5 space-y-1">
-        <li>Aditivo de contrato assinado por IP, presencial ou MG: assinado fisicamente.</li>
-        <li>GPS anexada, quando for possível gerar a guia dentro do ano atual.</li>
-        <li>Print do envio do aditivo para a cliente pelo WhatsApp.</li>
-        <li>Ciente da cliente sobre o pagamento realizado pelo escritório.</li>
-        <li>Quando for previsto longo (+60 dias): anexar o áudio da ligação de finalização.</li>
-        <li>Quando a guia for paga pelo malote do Comercial: obrigatoriamente anexar observação da Tainara ou do Darlan.</li>
-    </ul>
+                            <li><strong>Guia Anexada:</strong> Conferir GPS ou DARF anexada (quando possível gerar dentro do ano atual), nome da cliente, NIT e código de pagamento.</li>
+                            <li><strong>Aditivo & Ciente:</strong> Aditivo assinado por IP (ou físico/GOV se presencial/MG) + print envio pelo WhatsApp + ciente do pagamento pelo escritório.</li>
+                            <li><strong>Previsto Longo (+60 dias):</strong> Precisa ter o áudio da ligação de finalização.</li>
+                            <li><strong>Extrato & Pagamento:</strong> Conferir se a data de vencimento é a mesma da GPS. Conferir liquidação com vencimento para 60 dias pra frente do FG (Ex: FG 01/2027, venc. 24/03/2027).</li>
+                            <li><strong>Aprovação & Lançamentos:</strong> Estando ok, selecionar as duas opções e aprovar o lançamento. Conferir novamente os lançamentos financeiros (data de vencimento e GPS - Nome da cliente).</li>
+                        </ul>
                     `;
                     break;
                 case 'facultativo':
@@ -1097,8 +1148,8 @@ Complete a checagem das etapas para gerar o resumo de conformidade.
                         <div class="font-bold flex items-center gap-1.5"><i data-lucide="clipboard-list" class="w-4 h-4 text-blue-600"></i> Empregadas Selecionado</div>
                         <p class="text-slate-700 mt-1 font-semibold">Exigências:</p>
                         <ul class="list-disc pl-4 space-y-1 text-slate-600">
-                            <li>Conferir se a guia gerada, é concomitantemente ao fato gerador.</li>
-                            <li>Verificar se a cliente possui requerimento de auxílio doença em andamento. Se houver, ficha segue como teste, pois para validação da guia, cliente precisa ter pelo menos 1 dia disponível dentro da competência para o recolhimento, e não temos como prever a data fim do benefício.</li>
+                            <li>Conferir se a guia gerada é concomitantemente ao fato gerador.</li>
+                            <li>Verificar se a cliente possui requerimento de auxílio doença em andamento. Se houver, ficha segue como teste, pois a cliente precisa ter pelo menos 1 dia disponível dentro da competência para o recolhimento (não temos como prever data fim).</li>
                         </ul>
                     `;
                     break;
@@ -1108,9 +1159,8 @@ Complete a checagem das etapas para gerar o resumo de conformidade.
                         <div class="font-bold flex items-center gap-1.5"><i data-lucide="clipboard-list" class="w-4 h-4 text-blue-600"></i> GPS paga pela cliente Selecionado</div>
                         <p class="text-slate-700 mt-1 font-semibold">Exigências:</p>
                         <ul class="list-disc pl-4 space-y-1 text-slate-600">
-                            <li>Comprovante de pagamento anexado.</li>
-                            <li>GPS anexada.</li>
-                            <li>Caso a cliente não pague no momento e nos passe uma previsão de pagamento que não seja dentro do mês atual, aceitar com o ciente da cliente e a previsão de pagamento. .</li>
+                            <li>Comprovante de pagamento anexado e GPS anexada.</li>
+                            <li>Caso não pague no momento e passe previsão fora do mês atual, aceitar com o ciente da cliente e a previsão de pagamento.</li>
                         </ul>
                     `;
                     break;
@@ -1132,8 +1182,8 @@ Complete a checagem das etapas para gerar o resumo de conformidade.
                         <p class="text-slate-700 mt-1 font-semibold">Exigências:</p>
                         <ul class="list-disc pl-4 space-y-1 text-slate-600">
                             <li>Cliente ciente de possível complementação.</li>
-                            <li>CADÚNICO atualizado (formulário completo, não apenas resumo).</li>
-                            <li>Avaliar vínculos em aberto no CNIS, que possam causar concomitância. Caso seja identificado é necessários documentações para fechamento do vínculo.</li>
+                            <li>CADÚNICO atualizado (formulário completo).</li>
+                            <li>Avaliar vínculos em aberto no CNIS que possam causar concomitância; se identificado, são necessárias documentações para fechamento.</li>
                         </ul>
                     `;
                     break;
@@ -1143,8 +1193,7 @@ Complete a checagem das etapas para gerar o resumo de conformidade.
                         <div class="font-bold flex items-center gap-1.5"><i data-lucide="git-pull-request" class="w-4 h-4 text-orange-600"></i> Caso de Reintegração Selecionado</div>
                         <p class="text-slate-700 mt-1 font-semibold">Exigências:</p>
                         <ul class="list-disc pl-4 space-y-1 text-slate-600">
-                            <li>Anexar as duas rescisões de contrato.</li>
-                            <li><strong>Exceção:</strong> em casos de pedido de demissão ou justa causa, o FGTS com código de afastamento é plenamente aceito como comprovação.</li>
+                            <li>Anexar as duas rescisões de contrato (Exceção: pedido de demissão ou justa causa, FGTS com código de afastamento é aceito).</li>
                         </ul>
                     `;
                     break;
@@ -1154,8 +1203,8 @@ Complete a checagem das etapas para gerar o resumo de conformidade.
                         <div class="font-bold flex items-center gap-1.5"><i data-lucide="briefcase" class="w-4 h-4 text-purple-600"></i> Caso de Processo Trabalhista Selecionado</div>
                         <p class="text-slate-700 mt-1 font-semibold">Exigências:</p>
                         <ul class="list-disc pl-4 space-y-1 text-slate-600">
-                            <li>Processo na íntegra devidamente anexado.</li>
-                            <li>Se houver solicitação de estabilidade gestacional, a ficha segue obrigatoriamente como <strong>teste</strong>.</li>
+                            <li>Processo anexado.</li>
+                            <li>Se houver solicitação de estabilidade, a ficha segue como <strong>teste</strong>.</li>
                         </ul>
                     `;
                     break;
@@ -1165,7 +1214,7 @@ Complete a checagem das etapas para gerar o resumo de conformidade.
                         <div class="font-bold flex items-center gap-1.5"><i data-lucide="store" class="w-4 h-4 text-violet-600"></i> Caso de MEI ou Cooperativa Selecionado</div>
                         <p class="text-slate-700 mt-1 font-semibold">Exigências:</p>
                         <ul class="list-disc pl-4 space-y-1 text-slate-600">
-                            <li>Cliente formalmente ciente de não realizar contribuições nos 120 dias seguintes ao nascimento do bebê.</li>
+                            <li>Cliente ciente de não contribuir nos 120 dias após o nascimento do bebê.</li>
                         </ul>
                     `;
                     break;
@@ -1174,32 +1223,29 @@ Complete a checagem das etapas para gerar o resumo de conformidade.
                     conteudoAjuda = `
                         <div class="font-bold flex items-center gap-1.5"><i data-lucide="unlock" class="w-4 h-4 text-rose-600"></i> Vínculo em Aberto Selecionado</div>
                         <p class="text-slate-700 mt-1 font-semibold">Exigência:</p>
-                        <p class="text-slate-600">Pelo menos 1 (um) documento que comprove o vínculo. Exemplos: CTPS, ficha de registro com data de saída, rescisão de contrato, declaração do empregador, FGTS, aviso prévio assinado e carimbado, exame demissional.</p>
+                        <p class="text-slate-600">Pelo menos 1 (um) documento que comprove o vínculo (CTPS, ficha de registro com data de saída, rescisão, declaração empregador, FGTS, aviso prévio assinado/carimbado, exame demissional).</p>
                     `;
                     break;
                 case 'rural':
                     classesBorda = "bg-amber-50 border-amber-300 text-amber-900";
                     conteudoAjuda = `
                         <div class="font-bold flex items-center gap-1.5"><i data-lucide="leaf" class="w-4 h-4 text-emerald-700"></i> Salário Maternidade Rural Selecionado</div>
-                        <p class="text-slate-700 mt-1 font-semibold">Comprovação Obrigatória Exigida (Rural/Indígena/Pescador):</p>
-                        <div class="text-slate-600 mt-1 space-y-1.5 text-xs">
-                            <p><strong>1. Autodeclaração preenchida e assinada:</strong><br>
-                            - Indígena: ANEXO XXV | - Rural: ANEXO VIII | - Pescador: ANEXO IX</p>
-                            <p><strong>2. Comprovação da atividade (Mínimo de 3 documentos):</strong><br>
-                            - <strong>Rural:</strong> INCRA, escritura de imóveis rurais, bloco de produtor rural, DAP/CAF, seguro safra, contrato de arrendamento/parceria, ou notas fiscais de vendas rurais.<br>
-                            - <strong>Pescador:</strong> Carteira de pesca profissional, documento da embarcação, registro sindical, Seguro-Defeso, etc.<br>
-                            - <strong>Indígena:</strong> Declaração oficial emitida pela FUNAI e certidão RANI.</p>
+                        <p class="text-slate-700 mt-1 font-semibold">Comprovação Obrigatória Exigida:</p>
+                        <div class="text-slate-600 mt-1 space-y-1 text-xs">
+                            <p>1. Autodeclaração preenchida e assinada (Indígena: Anexo XXV | Rural: Anexo VIII | Pescador: Anexo IX).</p>
+                            <p>2. Comprovação da atividade (pelo menos 3 documentos: Pescador: carteira pesca, doc barco, sindicato, Seguro-Defeso; Rural: INCRA, escritura, bloco produtor, DAP, seguro safra, arrendamento/parceria, notas; Indígena: FUNAI e RANI).</p>
                         </div>
                     `;
                     break;
                 case 'darf-complementacao':
                     classesBorda = "bg-rose-50 border-rose-200 text-rose-950";
                     conteudoAjuda = `
-                        <div class="font-bold flex items-center gap-1.5"><i data-lucide="shield" class="w-4 h-4 text-rose-600"></i> Casos de DARF de Complementação paga pela cliente selecionado</div>
-                        <p class="text-slate-600 mt-1">DARF anexada e print de envio para a cliente.</p>
-                        <p class="text-slate-600 mt-1">Ciente da complementação.</p>
-                        <p class="text-slate-600 mt-1">Previsão de pagamento.</p>
-                        <p class="text-slate-600 mt-1">Quando o cadastro exigir ajuste (para reduzir valor da DARF ou casos de cooperativa), gerar e enviar no grupo, mas o ciente da cliente já deve estar anexado no processo. Após aguardar print de envio.</p>
+                        <div class="font-bold flex items-center gap-1.5"><i data-lucide="shield" class="w-4 h-4 text-rose-600"></i> DARF de Complementação Selecionado</div>
+                        <ul class="list-disc pl-4 space-y-1 text-slate-600 mt-1">
+                            <li>DARF anexada e print de envio para a cliente.</li>
+                            <li>Ciente da complementação e previsão de pagamento.</li>
+                            <li>Quando exigir ajuste (reduzir valor DARF ou cooperativa), gerar e enviar no grupo, mas o ciente da cliente já deve estar anexado no processo; após, aguardar print de envio.</li>
+                        </ul>
                     `;
                     break;
             }
@@ -1208,7 +1254,6 @@ Complete a checagem das etapas para gerar o resumo de conformidade.
             painelAjuda.innerHTML = conteudoAjuda;
             lucide.createIcons();
 
-            // Ativa Etapa 4
             etapa4.classList.remove('hidden');
             setTimeout(() => etapa4.classList.remove('opacity-0'), 50);
             bullet4.className = "z-10 w-8 h-8 rounded-full flex items-center justify-center bg-indigo-600 text-white text-xs font-bold transition-all shadow";
@@ -1217,9 +1262,7 @@ Complete a checagem das etapas para gerar o resumo de conformidade.
             gerarRelatorio();
         }
 
-        // Esconder etapas para evitar poluição visual
         function esconderEtapaApartir(etapaNum) {
-            const barra = document.getElementById('progresso-etapa-barra');
             for (let i = etapaNum; i <= 4; i++) {
                 const etapa = document.getElementById(`etapa-maternidade-${i}`);
                 if (etapa) {
@@ -1233,224 +1276,51 @@ Complete a checagem das etapas para gerar o resumo de conformidade.
             }
         }
 
-        // Alterna subpainéis das exceções na Etapa 4 do Salário Maternidade
-        function toggleExcPanel(id) {
-            const painel = document.getElementById(id);
-            if (painel) {
-                if (painel.classList.contains('hidden')) {
-                    painel.classList.remove('hidden');
-                } else {
-                    painel.classList.add('hidden');
-                }
-            }
-            gerarRelatorio();
-        }
-
-        // Limpar todos os campos e resetar app
-        function resetarTudo() {
-            // Desmarcar todos os checks gerais
-            const checklistContainer = document.getElementById('checklist-obrigatorio');
-            const checkboxesGerais = checklistContainer.querySelectorAll('input[type="checkbox"]');
-            checkboxesGerais.forEach(chk => chk.checked = false);
-
-            // Desmarcar checks de biometria
-            const checkBiometria = document.querySelectorAll('input[type="checkbox"]');
-            checkBiometria.forEach(chk => {
-                if (chk.id.startsWith('mat-') || checkBiometria.id?.startsWith('gen-') || checkBiometria.id?.startsWith('gest-')) {
-                    chk.checked = false;
-                }
-            });
-
-            // Resetar Salário Maternidade
-            document.getElementById('mat-1-dados').checked = false;
-            document.getElementById('mat-1-recados').checked = false;
-            document.getElementById('mat-1-contrato').checked = false;
-            document.getElementById('mat-1-obs').checked = false;
-
-            const radiosMat = document.getElementsByName('mat-tipo-caso');
-            radiosMat.forEach(r => r.checked = false);
-            tipoCasoMaternidade = '';
-
-            document.getElementById('mat-cond-nascido').classList.add('hidden');
-            document.getElementById('mat-cond-previsto').classList.add('hidden');
-            document.getElementById('mat-check-certidao').checked = false;
-
-            // Resetar Calculadora
-            const hoje = new Date().toISOString().split('T')[0];
-            document.getElementById('gest-data-hoje').value = hoje;
-            document.getElementById('gest-data-dpp').value = "";
-            document.getElementById('res-dias-parto').innerText = "-";
-            document.getElementById('res-semanas-restantes').innerText = "-";
-            document.getElementById('res-semana-atual').innerText = "-";
-            document.getElementById('gest-resultado-trimestre').className = "hidden";
-            document.getElementById('gest-documentos-trimestre').classList.add('hidden');
-            document.getElementById('gest-documentos-checks').innerHTML = "";
-            gestanteTrimestre = 0;
-
-            document.getElementById('mat-direito-tipo').value = "";
-            document.getElementById('painel-direito-ajuda').classList.add('hidden');
-
-            document.getElementById('mat-exc-menor').checked = false;
-            document.getElementById('mat-exc-rg').checked = false;
-            document.getElementById('mat-exc-saida').checked = false;
-            document.getElementById('mat-exc-adocao').checked = false;
-            document.getElementById('mat-exc-presencial').checked = false;
-            document.getElementById('mat-exc-mg').checked = false;
-            document.getElementById('mat-exc-darf').checked = false;
-
-            document.getElementById('painel-exc-menor').classList.add('hidden');
-            document.getElementById('painel-exc-rg').classList.add('hidden');
-            document.getElementById('painel-exc-saida').classList.add('hidden');
-            document.getElementById('painel-exc-adocao').classList.add('hidden');
-            document.getElementById('painel-exc-presencial').classList.add('hidden');
-            document.getElementById('painel-exc-mg').classList.add('hidden');
-            document.getElementById('painel-exc-darf').classList.add('hidden');
-
-            esconderEtapaApartir(2);
-            selecionarAba('salario-maternidade');
-
-            atualizarProgressoGeral();
-            gerarRelatorio();
-        }
-
-        // GERAR TEXTO DE RESUMO DE CONFORMIDADE PARA COPIAR
         function gerarRelatorio() {
             const dataHora = new Date().toLocaleString('pt-BR');
-
-            // Documentação Geral Obrigatória
-            const checksGerais = document.getElementById('checklist-obrigatorio').querySelectorAll('input[type="checkbox"]');
-            let marcadosGerais = 0;
-            checksGerais.forEach(chk => { if (chk.checked) marcadosGerais++; });
-            const totalGerais = checksGerais.length;
-
-            let texto = `--- CHECKLIST DE CONTABILIZAÇÃO ---\n`;
+            let texto = `--- RESUMO DE ANÁLISE E CONFORMIDADE ---\n`;
             texto += `Data/Hora: ${dataHora}\n`;
-            texto += `Progresso Geral Obrigatórios: ${marcadosGerais}/${totalGerais} marcados.\n`;
-            texto += `------------------------------------\n`;
+            texto += `----------------------------------------------------\n\n`;
 
-            if (abaAtiva === 'salario-maternidade') {
-                texto += `BENEFÍCIO ANALISADO: SALÁRIO MATERNIDADE\n\n`;
-                
-                // Etapa 1
-                const chkDados = document.getElementById('mat-1-dados').checked;
-                const chkRecados = document.getElementById('mat-1-recados').checked;
-                const chkContrato = document.getElementById('mat-1-contrato').checked;
-                const chkObs = document.getElementById('mat-1-obs').checked;
+            let conformeList = [];
+            let pendentesList = [];
 
-                texto += `[ETAPA 1: TRIAGEM INICIAL]\n`;
-                texto += ` - Dados batem com docs: ${chkDados ? "SIM" : "PENDENTE"}\n`;
-                texto += ` - 02 números de recado válidos: ${chkRecados ? "SIM" : "PENDENTE"}\n`;
-                texto += ` - Contrato/Procuração devidamente assinado: ${chkContrato ? "SIM" : "PENDENTE"}\n`;
-                texto += ` - Observações padrão da analista: ${chkObs ? "SIM" : "PENDENTE"}\n\n`;
-
-                if (tipoCasoMaternidade) {
-                    texto += `[ETAPA 2: REQUERIMENTO - ${tipoCasoMaternidade.toUpperCase()}]\n`;
-                    if (tipoCasoMaternidade === 'nascido') {
-                        const certOk = document.getElementById('mat-check-certidao').checked;
-                        texto += ` - Certidão de Nascimento anexada: ${certOk ? "SIM" : "PENDENTE"}\n\n`;
-                    } else {
-                        const semanaAtual = document.getElementById('res-semana-atual').innerText;
-                        texto += ` - Idade Gestacional Atual: ${semanaAtual}ª Semana (${gestanteTrimestre}º Trimestre)\n`;
-                        
-                        // Encontrar qual opção de documento do trimestre está marcada
-                        const opcoesDocs = document.getElementsByName('documento-gestante-opcao');
-                        let docEscolhido = "Nenhum documento selecionado";
-                        opcoesDocs.forEach(opt => {
-                            if (opt.checked) {
-                                docEscolhido = opt.nextElementSibling.innerText;
-                            }
-                        });
-                        texto += ` - Comprovação de Gestante: [Conforme]\n`;
-                        texto += ` - Documento Analisado: ${docEscolhido}\n\n`;
-                    }
-                }
-
-                const direitoSelecionado = document.getElementById('mat-direito-tipo').value;
-                if (direitoSelecionado) {
-                    texto += `[ETAPA 3: CATEGORIA DO DIREITO]\n`;
-                    texto += ` - Tipo: ${direitoSelecionado.toUpperCase().replace(/-/g, ' ')}\n`;
-                    texto += ` - Análise específica de enquadramento: VERIFICADO\n\n`;
-                }
-
-                // Etapa 4 - Exceções
-                const excMenor = document.getElementById('mat-exc-menor').checked;
-                const excRg = document.getElementById('mat-exc-rg').checked;
-                const excSaida = document.getElementById('mat-exc-saida').checked;
-                const excAdocao = document.getElementById('mat-exc-adocao').checked;
-                const excPresencial = document.getElementById('mat-exc-presencial').checked;
-                const excMg = document.getElementById('mat-exc-mg').checked;
-                const excDarf = document.getElementById('mat-exc-darf').checked;
-
-                if (excMenor || excRg || excSaida || excAdocao || excPresencial || excMg || excDarf) {
-                    texto += `[ETAPA 4: EXCEÇÕES APLICADAS]\n`;
-                    if (excMenor) texto += ` - Cliente Menor de Idade: Sim\n`;
-                    if (excRg) texto += ` - RG Vencido/Inválido: Sim\n`;
-                    if (excSaida) texto += ` - Saída Recente da Empresa: Sim\n`;
-                    if (excAdocao) texto += ` - Adoção: Sim\n`;
-                    if (excPresencial) texto += ` - Presencial (RJ, SC, Montenegro, Caxias): Sim\n`;
-                    if (excMg) texto += ` - Contratos MG: Sim\n`;
-                    if (excDarf) texto += ` - DARF de Complementação: Sim\n`;
-                }
-
-            } else {
-                // Outros Benefícios
-                const dadosBen = checklistsBeneficios[abaAtiva];
-                if (dadosBen) {
-                    texto += `BENEFÍCIO ANALISADO: ${dadosBen.titulo.toUpperCase()}\n`;
-                    texto += `Categoria: ${dadosBen.categoria}\n\n`;
-                    texto += `[ITENS DE VERIFICAÇÃO ESPECÍFICA]:\n`;
-                    
-                    dadosBen.itens.forEach(item => {
-                        const el = document.getElementById(`gen-chk-${item.id}`);
-                        const verificado = el && el.checked ? "CONFORME" : "PENDENTE";
-                        texto += ` - ${item.desc.substring(0, 200)}...: [${verificado}]\n`;
-                    });
+            for (const [id, status] of Object.entries(estadoItens)) {
+                const nomeItem = rotulosItens[id] || id;
+                if (status === 'sim') {
+                    conformeList.push(nomeItem);
+                } else if (status === 'nao') {
+                    pendentesList.push(nomeItem);
                 }
             }
 
-            // Status Final Estimado
-            let pendencias = false;
-            if (abaAtiva === 'salario-maternidade') {
-                const etapa1Pronta = document.getElementById('mat-1-dados').checked && 
-                                     document.getElementById('mat-1-recados').checked && 
-                                     document.getElementById('mat-1-contrato').checked && 
-                                     document.getElementById('mat-1-obs').checked;
-
-                let etapa2Pronta = false;
-                if (tipoCasoMaternidade === 'nascido') {
-                    etapa2Pronta = document.getElementById('mat-check-certidao').checked;
-                } else if (tipoCasoMaternidade === 'previsto') {
-                    const legibilidadeOk = document.getElementById('gest-check-legibilidade').checked;
-                    const dppDocOk = document.getElementById('gest-check-dpp-doc').checked;
-                    const opcoesDocs = document.getElementsByName('documento-gestante-opcao');
-                    let docSelecionado = false;
-                    opcoesDocs.forEach(opt => { if (opt.checked) docSelecionado = true; });
-                    etapa2Pronta = legibilidadeOk && dppDocOk && docSelecionado;
-                }
-
-                if (!etapa1Pronta || !etapa2Pronta || !document.getElementById('mat-direito-tipo').value) {
-                    pendencias = true;
-                }
+            texto += `✅ ITENS CONFORMES / MARCADO SIM (${conformeList.length}):\n`;
+            if (conformeList.length > 0) {
+                conformeList.forEach(item => {
+                    texto += `  • [SIM] ${item}\n`;
+                });
             } else {
-                const dadosBen = checklistsBeneficios[abaAtiva];
-                if (dadosBen) {
-                    dadosBen.itens.forEach(item => {
-                        const el = document.getElementById(`gen-chk-${item.id}`);
-                        if (!el || !el.checked) pendencias = true;
-                    });
-                }
+                texto += `  (Nenhum item marcado como SIM ainda)\n`;
             }
 
-            texto += `\nSTATUS DO CADASTRO: ${pendencias ? "🔴 CONTÉM PENDÊNCIAS DE ANÁLISE" : "🟢 CONFORME - APTO PARA CONTABILIZAÇÃO"}`;
+            texto += `\n❌ ITENS FALTANDO / MARCADO NÃO (${pendentesList.length}):\n`;
+            if (pendentesList.length > 0) {
+                pendentesList.forEach(item => {
+                    texto += `  • [NÃO] ${item}\n`;
+                });
+            } else {
+                texto += `  (Nenhum item marcado como NÃO)\n`;
+            }
 
-            document.getElementById('bloco-resumo').innerText = texto;
+            const totalRespondidos = conformeList.length + pendentesList.length;
+            texto += `\nSTATUS GERAL: ${pendentesList.length > 0 ? "🔴 CONTÉM PENDÊNCIAS / ITENS FALTANDO" : (totalRespondidos > 0 ? "🟢 TUDO CONFORME" : "⚪ ANÁLISE NÃO INICIADA")}`;
+
+            const bloco = document.getElementById('bloco-resumo');
+            if (bloco) bloco.innerText = texto;
         }
 
-        // COPIAR RESUMO PARA ÁREA DE TRANSFERÊNCIA
         function copiarResumo() {
             const texto = document.getElementById('bloco-resumo').innerText;
-            
-            // Método compatível com Canvas/iFrame
             const input = document.createElement('textarea');
             input.value = texto;
             document.body.appendChild(input);
@@ -1458,15 +1328,12 @@ Complete a checagem das etapas para gerar o resumo de conformidade.
             document.execCommand('copy');
             document.body.removeChild(input);
 
-            // Toast feedback sem utilizar alert
             const toast = document.createElement('div');
-            toast.className = "fixed bottom-5 right-5 bg-emerald-600 text-white font-semibold text-xs py-3 px-5 rounded-xl shadow-lg z-50 flex items-center gap-2 animate-bounce";
-            toast.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4"></i> Resumo copiado com sucesso!`;
+            toast.className = "fixed bottom-5 right-5 bg-emerald-600 text-white font-semibold text-xs py-3 px-5 rounded-xl shadow-lg z-50 flex items-center gap-2";
+            toast.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4"></i> Resumo detalhado copiado com sucesso!`;
             document.body.appendChild(toast);
             lucide.createIcons();
-            setTimeout(() => {
-                toast.remove();
-            }, 3000);
+            setTimeout(() => { toast.remove(); }, 3000);
         }
     </script>
 </body>
