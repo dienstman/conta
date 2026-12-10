@@ -501,7 +501,7 @@
                                     <label class="flex items-center justify-between cursor-pointer">
                                         <div class="text-xs">
                                             <span class="font-bold text-slate-800 block">Cliente Menor de Idade</span>
-                                            <span class="text-slate-500 text-[11px]">RG/contrato/fone resp. legal.</span>
+                                            <span class="text-slate-500 text-[11px]">RG do responsável, contrato assinado pelo responsável contendo informação do representante legal. RG do responsável rasurado ou vencido, solicitar protocolo de agendamento. Obrigatório o número de recado ser o do responsável legal.</span>
                                         </div>
                                         <div class="flex gap-1 shrink-0">
                                             <button type="button" onclick="setarStatus('exc-menor', 'sim')" id="btn-exc-menor-sim" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
@@ -514,7 +514,7 @@
                                     <label class="flex items-center justify-between cursor-pointer">
                                         <div class="text-xs">
                                             <span class="font-bold text-slate-800 block">RG Vencido ou Inválido</span>
-                                            <span class="text-slate-500 text-[11px]">Agendar CIN + certidão + CTPS.</span>
+                                            <span class="text-slate-500 text-[11px]">Ciente sobre a renovação, agendar emissão da CIN, verificar se possui certidão de nascimento/casamento, se estiver sem vagas anexar print da tentativa e orientar comparecer presencial. Solicita CTPS física.</span>
                                         </div>
                                         <div class="flex gap-1 shrink-0">
                                             <button type="button" onclick="setarStatus('exc-rg', 'sim')" id="btn-exc-rg-sim" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
@@ -527,7 +527,10 @@
                                     <label class="flex items-center justify-between cursor-pointer">
                                         <div class="text-xs">
                                             <span class="font-bold text-slate-800 block">Saída Gestante da Empresa</span>
-                                            <span class="text-slate-500 text-[11px]">Motivo / rescisão / ciente ação.</span>
+                                            <span class="text-slate-500 text-[11px]">Saída até 03 meses, registrar o motivo da saída.</span>
+                                            <span class="text-slate-500 text-[11px]">Saída acima de 04 meses, anexar comprovação do motivo do desligamento.</span>
+                                            <span class="text-slate-500 text-[11px]">Justa causa, é necessário o ciente da cliente de que não processará a empresa.</span>
+                                            <span class="text-slate-500 text-[11px]">Demissão sem justa cusa acima de 04 meses, anexar o ciente de não processar a empresa e anexar a rescisão de contrato para comprovar os valores recebidos.</span>
                                         </div>
                                         <div class="flex gap-1 shrink-0">
                                             <button type="button" onclick="setarStatus('exc-saida', 'sim')" id="btn-exc-saida-sim" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100">🟢 Sim</button>
